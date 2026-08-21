@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>選手一覧</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>野球部タレントマネジメントシステム</h1>
+
+<div class="card">
+
+    <div class="page-header">
+
+        <h2>選手一覧</h2>
+
+        <a href="/player/register" class="register-button">
+            ＋ 選手登録
+        </a>
+
+    </div>
+
+     
+
+        {% if players %}
+
+        <table class="player-table">
+
+            <thead>
+                <tr>
+                    <th>選手名</th>
+                    <th>学年</th>
+                    <th>背番号</th>
+                    <th>ポジション</th>
+                    <th>50m走自己ベスト</th>
+                    <th>詳細</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for player in players %}
+
+                <tr>
+
+                    <td>
+                        <a href="/player/{{ player[0] }}">
+                            {{ player[0] }}
+                        </a>
+                    </td>
+
+                    <td>
+                        {{ player[1] }}年
+                    </td>
+
+                    <td>
+                        {{ player[2] }}
+                    </td>
+
+                    <td>
+                        {{ player[3] }}
+                    </td>
+
+                    <td>
+                        {% if player[4] %}
+                            <strong>{{ player[4] }}秒</strong>
+                        {% else %}
+                            記録なし
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a
+                            class="detail-button"
+                            href="/player/{{ player[0] }}"
+                        >
+                            詳細を見る
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>選手が登録されていません。</p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/">
+        <button>マネージャー画面へ戻る</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

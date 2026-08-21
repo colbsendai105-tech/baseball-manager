@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>{{ player }}選手の測定結果</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1>野球部タレントマネジメントシステム</h1>
+
+<h2>{{ player }}選手の測定結果の推移</h2>
+
+
+<h3>50m走の推移</h3>
+
+<canvas id="speed50Chart"></canvas>
+
+
+<script>
+
+const labels = [
+    {% for record in records %}
+        "{{ record[0] }}",
+    {% endfor %}
+];
+
+
+const speed50Data = [
+    {% for record in records %}
+        {{ record[1] }},
+    {% endfor %}
+];
+
+
+const ctx = document.getElementById("speed50Chart");
+
+
+new Chart(ctx, {
+
+    type: "line",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [
+            {
+                label: "50m走（秒）",
+                data: speed50Data
+            }
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            x: {
+                title: {
+                    display: true,
+                    text: "測定日"
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: "秒"
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+
+<br>
+
+<a href="/player/{{ player }}">
+    <button>選手詳細へ戻る</button>
+</a>
+
+<br><br>
+
+<a href="/players">
+    <button>選手一覧へ戻る</button>
+</a>
+
+</body>
+
+</html>

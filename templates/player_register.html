@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>選手登録</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>野球部タレントマネジメントシステム</h1>
+
+    <div class="card">
+
+        <h2>選手登録</h2>
+
+        <form id="playerForm">
+
+            <label>選手名</label><br>
+            <input type="text" id="name" required>
+
+            <br>
+
+            <label>学年</label><br>
+            <input type="number" id="grade" required>
+
+            <br>
+
+            <label>背番号</label><br>
+            <input type="number" id="number" required>
+
+            <br>
+
+            <label>ポジション</label><br>
+            <input type="text" id="position" required>
+
+            <br><br>
+
+            <button type="submit">
+                選手を登録する
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <a href="/players">
+        <button>選手一覧へ戻る</button>
+    </a>
+
+</div>
+
+
+<script>
+
+document.getElementById("playerForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        grade: document.getElementById("grade").value,
+        number: document.getElementById("number").value,
+        position: document.getElementById("position").value
+    };
+
+    const response = await fetch("/profile", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.text();
+
+    document.getElementById("message").textContent = result;
+
+});
+
+</script>
+
+</body>
+
+</html>

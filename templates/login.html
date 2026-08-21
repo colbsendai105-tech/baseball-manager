@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>選手ログイン</title>
+</head>
+
+<body>
+
+<h1>野球部タレントマネジメントシステム</h1>
+
+<h2>選手ログイン</h2>
+
+<label for="playerName">選手名</label>
+<input type="text" id="playerName" placeholder="例：佐藤">
+
+<br><br>
+
+<button id="loginButton">ログイン</button>
+
+<p id="result"></p>
+
+
+<script>
+
+const playerName = document.getElementById("playerName");
+const loginButton = document.getElementById("loginButton");
+const result = document.getElementById("result");
+
+loginButton.addEventListener("click", async function() {
+
+    const name = playerName.value;
+
+    const response = await fetch("/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name
+        })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+        window.location.href = "/player";
+    } else {
+        result.textContent = "選手が見つかりません";
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
+

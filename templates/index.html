@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>野球部タレントマネジメントシステム</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>野球部タレントマネジメントシステム</h1>
+
+    <div class="card">
+
+        <h2>マネージャー画面</h2>
+
+        <p>
+            選手のプロフィールや測定結果を管理できます。
+        </p>
+
+    </div>
+
+
+    <!-- 選手管理 -->
+
+    <div class="card">
+
+        <h2>選手管理</h2>
+
+        <div class="manager-menu">
+
+            <a href="/player/register" class="menu-button">
+                ＋ 選手登録
+            </a>
+
+            <a href="/players" class="menu-button">
+                選手一覧
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- 測定結果 -->
+
+    <div class="card">
+
+        <h2>測定結果の入力</h2>
+
+        <form id="recordForm">
+
+           <label>選手</label>
+
+<select id="name" required>
+    <option value="">選手を選択してください</option>
+
+    {% for player in players %}
+        <option value="{{ player[0] }}">
+            {{ player[0] }}
+        </option>
+    {% endfor %}
+
+</select>
+
+
+           <label>50m走（秒）</label>
+
+<input
+    type="number"
+    id="time"
+    step="0.01"
+    min="3.00"
+    max="15.00"
+    placeholder="例：6.20"
+    required
+>
+
+
+<label>球速（km/h）</label>
+<input
+    type="number"
+    id="pitchingSpeed"
+    step="0.1"
+    min="80"
+    max="170"
+    placeholder="例：140.0"
+>
+
+<label>遠投（m）</label>
+<input
+    type="number"
+    id="throwDistance"
+    step="0.1"
+    min="20"
+    max="120"
+    placeholder="例：80.0"
+>
+
+
+            <button type="submit">
+                測定結果を登録
+            </button>
+
+        </form>
+
+        <p id="result"></p>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+document.getElementById("recordForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("name").value;
+
+        const time =
+            document.getElementById("time").value;
+
+
+const pitchingSpeed =
+    document.getElementById("pitchingSpeed").value;
+
+const throwDistance =
+    document.getElementById("throwDistance").value;
+
+
+const response = await fetch("/register", {
+
+    method: "POST",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify({
+        name: name,
+        time: time,
+        pitching_speed: pitchingSpeed,
+        throw_distance: throwDistance
+    })
+
+});
+
+       
+
+        const result = await response.text();
+
+        document.getElementById("result").textContent = result;
+
+
+        // 登録後に入力欄を空にする
+
+        if (response.ok) {
+            document.getElementById("recordForm").reset();
+        }
+
+    }
+
+);
+
+</script>
+
+</body>
+
+</html>

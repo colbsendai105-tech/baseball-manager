@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>プロフィール編集</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>野球部タレントマネジメントシステム</h1>
+
+    <h2>プロフィール編集</h2>
+
+    <div class="card">
+
+        <form id="profileForm">
+
+            <label>
+                選手名
+            </label>
+
+            <br>
+
+            <input
+                type="text"
+                id="name"
+                value="{{ profile[0] }}"
+                readonly
+            >
+
+            <br>
+
+            <label>
+                学年
+            </label>
+
+            <br>
+
+            <input
+                type="number"
+                id="grade"
+                value="{{ profile[1] }}"
+            >
+
+            <br>
+
+            <label>
+                背番号
+            </label>
+
+            <br>
+
+            <input
+                type="number"
+                id="number"
+                value="{{ profile[2] }}"
+            >
+
+            <br>
+
+            <label>
+                ポジション
+            </label>
+
+            <br>
+
+            <input
+                type="text"
+                id="position"
+                value="{{ profile[3] }}"
+            >
+
+            <br>
+
+            <button type="submit">
+                保存
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <br>
+
+    <a href="/player/{{ profile[0] }}">
+        <button>選手詳細へ戻る</button>
+    </a>
+
+</div>
+
+
+
+<script>
+
+document.getElementById("profileForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const data = {
+        grade: document.getElementById("grade").value,
+        number: document.getElementById("number").value,
+        position: document.getElementById("position").value
+    };
+
+    const response = await fetch("/player/{{ profile[0] }}/edit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.text();
+
+    document.getElementById("message").textContent = result;
+
+});
+
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>野球部タレントマネジメントシステム</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<h1>野球部タレントマネジメントシステム</h1>
+
+<h2>選手画面</h2>
+
+<h3>こんにちは、{{ player }}選手！</h3>
+
+
+<h2>プロフィール</h2>
+
+{% if profile %}
+
+<p>選手名：{{ profile[0] }}</p>
+<p>学年：{{ profile[1] }}年</p>
+<p>背番号：{{ profile[2] }}</p>
+<p>ポジション：{{ profile[3] }}</p>
+
+{% else %}
+
+<p>プロフィール情報がありません。</p>
+
+{% endif %}
+
+
+<h2>50m走の自己ベスト</h2>
+
+{% if best_speed %}
+
+<p>自己ベスト：{{ best_speed }}秒</p>
+
+{% else %}
+
+<p>記録がありません。</p>
+
+{% endif %}
+
+
+<h2>50m走の測定履歴</h2>
+
+{% if records %}
+
+<ul>
+
+{% for record in records %}
+
+<li>
+    測定日：{{ record[2] }}<br>
+    50m走：{{ record[1] }}秒
+</li>
+
+<br>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>測定記録がありません。</p>
+
+{% endif %}
+
+
+<br>
+
+<a href="/logout">
+    <button>ログアウト</button>
+</a>
+
+</div>
+
+
+</body>
+
+</html>

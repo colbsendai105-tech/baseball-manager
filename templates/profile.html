@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>選手プロフィール登録</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>野球部タレントマネジメントシステム</h1>
+
+    <div class="card">
+
+        <h2>選手プロフィール登録・編集</h2>
+
+        <label>選手名</label><br>
+        <input type="text" id="name" placeholder="例：鈴木">
+
+        <br>
+
+        <label>学年</label><br>
+        <input type="number" id="grade" placeholder="例：2">
+
+        <br>
+
+        <label>背番号</label><br>
+        <input type="number" id="number" placeholder="例：8">
+
+        <br>
+
+        <label>ポジション</label><br>
+        <input type="text" id="position" placeholder="例：内野手">
+
+        <br><br>
+
+        <button onclick="saveProfile()">
+            プロフィールを保存
+        </button>
+
+        <p id="result"></p>
+
+    </div>
+
+    <a href="/">
+        <button>マネージャー画面へ戻る</button>
+    </a>
+
+</div>
+
+
+<script>
+
+function saveProfile() {
+
+    const name = document.getElementById("name").value;
+    const grade = document.getElementById("grade").value;
+    const number = document.getElementById("number").value;
+    const position = document.getElementById("position").value;
+
+    fetch("/profile", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+            name: name,
+            grade: grade,
+            number: number,
+            position: position
+
+        })
+
+    })
+
+    .then(response => response.text())
+
+    .then(data => {
+
+        document.getElementById("result").textContent = data;
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

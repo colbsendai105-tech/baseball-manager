@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>選手詳細</title>
+</head>
+
+<body>
+
+<h1>野球部タレントマネジメントシステム</h1>
+
+<h2>選手詳細</h2>
+
+{% if profile %}
+
+<h3>{{ profile[0] }}選手</h3>
+
+<h2>プロフィール</h2>
+
+<p>選手名：{{ profile[0] }}</p>
+<p>学年：{{ profile[1] }}年</p>
+<p>背番号：{{ profile[2] }}</p>
+<p>ポジション：{{ profile[3] }}</p>
+
+{% else %}
+
+<p>プロフィール情報がありません。</p>
+
+{% endif %}
+
+
+<h2>50m走の自己ベスト</h2>
+
+{% if best_speed %}
+
+<p>自己ベスト：{{ best_speed }}秒</p>
+
+{% else %}
+
+<p>記録がありません。</p>
+
+{% endif %}
+
+
+<h2>50m走の測定履歴</h2>
+
+{% if records %}
+
+<ul>
+
+{% for record in records %}
+
+<li>
+    測定日：{{ record[5] }}<br>
+    50m走：{{ record[2] }}秒<br>
+    球速：{{ record[3] }} km/h<br>
+    遠投：{{ record[4] }} m
+
+    <form action="/record/delete/{{ record[0] }}" method="POST"
+          onsubmit="return confirm('この測定記録を本当に削除しますか？');">
+
+        <button type="submit">削除</button>
+
+    </form>
+</li>
+
+<br>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>測定記録がありません。</p>
+
+{% endif %}
+
+
+<br>
+
+<a href="/player/{{ profile[0] }}/edit">
+    <button>プロフィールを編集</button>
+</a>
+
+
+
+<br>
+
+<a href="/players">
+    <button>選手一覧へ戻る</button>
+</a>
+
+<br><br>
+
+<a href="/">
+    <button>マネージャー画面へ戻る</button>
+</a>
+
+
+<a href="/player/{{ profile[0] }}/history">
+    <button>測定結果の推移を見る</button>
+</a>
+
+
+</body>
+
+</html>

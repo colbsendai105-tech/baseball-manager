@@ -1,0 +1,386 @@
+/* 全体 */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+
+/* ページ全体の箱 */
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+
+/* タイトル */
+
+h1 {
+    background-color: #1f4e79;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #1f4e79;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+
+/* カード */
+
+.card {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* 自己ベスト */
+
+.best {
+    background-color: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+/* テーブル */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+th {
+    background-color: #1f4e79;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* リンク */
+
+a {
+    color: #1f4e79;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ボタン */
+
+button {
+    background-color: #1f4e79;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #163a5c;
+}
+
+
+/* 入力フォーム */
+
+input,
+select {
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+
+/* 測定履歴 */
+
+.history {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #1f4e79;
+}
+
+
+/* 自己ベスト更新 */
+
+.update-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* スマホ対応 */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+
+
+
+/* player */
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.player-table th {
+    background-color: #2c7be5;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+.player-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.player-table tr:hover {
+    background-color: #f5f8ff;
+}
+
+.player-table a {
+    color: #2c7be5;
+    font-weight: bold;
+}
+
+.player-table a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+/* =========================
+   選手一覧
+========================= */
+
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.player-table th {
+    background-color: #1f4e79;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.player-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.player-table tr {
+    background-color: white;
+}
+
+.player-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+.player-table td:first-child {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.player-table td:nth-child(5) {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* 詳細を見るボタン */
+
+.detail-button {
+    display: inline-block;
+    background-color: #1f4e79;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.detail-button:hover {
+    background-color: #163a5c;
+    text-decoration: none;
+}
+
+
+
+
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.register-button {
+    background-color: #1f4e79;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.register-button:hover {
+    background-color: #163a5c;
+    text-decoration: none;
+}
+
+.detail-button {
+    display: inline-block;
+    background-color: #2c7be5;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.detail-button:hover {
+    background-color: #1f5fb8;
+    text-decoration: none;
+}
+
+
+/* 詳細を見るボタン */
+.detail-button {
+    display: inline-block;
+    background-color: #2c7be5 !important;
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    font-weight: bold;
+}
+
+.detail-button:hover {
+    background-color: #1f5fb8 !important;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+
+
+
+
+
+
+/* 選手登録フォーム */
+
+#playerForm {
+    max-width: 500px;
+}
+
+#playerForm label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+#playerForm input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#playerForm input:focus {
+    outline: none;
+    border-color: #2c7be5;
+    box-shadow: 0 0 0 2px rgba(44, 123, 229, 0.15);
+}
+
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+
+
+
+
+
